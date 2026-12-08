@@ -1,0 +1,14 @@
+{
+  "name": "glkvm-linux",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GL.iNet KVM Linux desktop client",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:deb": "bash packaging/build-deb.sh"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

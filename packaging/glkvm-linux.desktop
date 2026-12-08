@@ -1,0 +1,15 @@
+# [INPUT]: depends on /usr/bin/glkvm-linux and the installed glkvm-linux icon
+# [OUTPUT]: provides a freedesktop desktop launcher
+# [POS]: 向桌面菜单注册 GLKVM Linux。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Desktop Entry]
+Name=GLKVM Linux
+Comment=Desktop client for GL.iNet KVM
+Comment[zh_CN]=GL.iNet KVM 桌面客户端
+Exec=/usr/bin/glkvm-linux
+Icon=glkvm-linux
+Type=Application
+Terminal=false
+StartupNotify=true
+StartupWMClass=glkvm-linux
+Categories=Network;RemoteAccess;

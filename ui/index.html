@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- [INPUT]: depends on manager.css, manager.js and icon.png -->
+<!-- [OUTPUT]: provides the local desktop manager and reusable row template -->
+<!-- [POS]: 主窗口承载设备书签、局域网发现和官方云入口。 -->
+<!-- [PROTOCOL]: Update this header on change, then check AGENTS.md -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>GLKVM Linux</title>
+  <link rel="stylesheet" href="manager.css">
+  <script defer src="manager.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><img src="icon.png" alt="" width="36" height="36"> GLKVM Linux</div>
+      <button class="quiet" id="guide" type="button">GL-RM10 快速指南 <span class="external" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>设备管理</h1>
+      <p>连接局域网内的 KVM，或通过官方云访问已绑定的设备。</p>
+    </div>
+
+    <p id="feedback" class="notice" role="status" hidden></p>
+    <div class="layout">
+      <section class="devices" aria-labelledby="devices-title">
+        <div class="section-head">
+          <h2 id="devices-title">我的设备</h2>
+          <button id="discover" class="secondary" type="button">
+            <span class="discover-icon" aria-hidden="true"></span> 发现局域网设备
+          </button>
+        </div>
+        <div id="loading" class="empty"><p>正在读取设备列表…</p></div>
+        <div id="empty" class="empty" hidden>
+          <img src="icon.png" alt="" width="56" height="56">
+          <p class="empty-title">还没有保存的设备</p>
+          <p>从 GL-RM10 触屏读取 IP，或在同一网络中搜索设备。</p>
+          <button id="default-connect" class="quiet text-accent" type="button">连接 glkvm.local <span class="arrow" aria-hidden="true"></span></button>
+        </div>
+        <ul id="saved" class="rows" aria-label="已保存的设备" hidden></ul>
+
+        <section id="discovery-result" class="discovery-result" aria-labelledby="result-title" hidden>
+          <h3 id="result-title">局域网发现</h3>
+          <p id="discovery-status" role="status"></p>
+          <ul id="found" class="rows" aria-label="发现的设备"></ul>
+        </section>
+      </section>
+
+      <aside class="actions" aria-label="连接方式">
+        <section class="panel" aria-labelledby="form-title">
+          <div class="panel-title">
+            <h2 id="form-title">添加设备</h2>
+            <button id="cancel-edit" type="button" class="quiet" hidden>取消编辑</button>
+          </div>
+          <form id="device-form" novalidate>
+            <label for="device-address">设备地址</label>
+            <input id="device-address" placeholder="glkvm.local 或 192.168.8.197" maxlength="512"
+              required spellcheck="false" autocomplete="off" aria-describedby="address-help form-error">
+            <p id="address-help" class="hint">可填写 IP、主机名或完整 HTTP(S) 地址。</p>
+            <label for="device-name">设备名称 <span class="hint">可选</span></label>
+            <input id="device-name" placeholder="例如 Comet Pro" maxlength="80" autocomplete="off">
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <div class="form-actions">
+              <button id="save-device" class="primary" type="submit">保存设备</button>
+              <button id="direct-connect" class="secondary" type="button">直接连接</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel cloud-panel" aria-labelledby="cloud-title">
+          <h2 id="cloud-title">官方云</h2>
+          <p>使用 GL.iNet 云账号访问已绑定的设备。</p>
+          <div class="cloud-actions">
+            <button id="cloud-cn" class="secondary" type="button">中国站 <span class="external" aria-hidden="true"></span></button>
+            <button id="cloud-global" class="secondary" type="button">国际站 <span class="external" aria-hidden="true"></span></button>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <dialog id="remove-dialog" aria-labelledby="remove-title" aria-describedby="remove-description">
+      <form method="dialog">
+        <h2 id="remove-title">移除设备</h2>
+        <p id="remove-description"></p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary" autofocus>取消</button>
+          <button value="remove" class="danger">移除</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <template id="device-row">
+    <li class="device-row">
+      <span class="device-icon" aria-hidden="true"></span>
+      <div class="device-details">
+        <span class="device-title"></span>
+        <span class="device-address"></span>
+      </div>
+      <div class="row-actions"></div>
+    </li>
+  </template>
+</body>
+</html>

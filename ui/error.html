@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- [INPUT]: depends on console.cjs reason query, error.js and manager.css -->
+<!-- [OUTPUT]: provides the connection, certificate and timeout recovery views -->
+<!-- [POS]: 控制台失败时显示本地恢复说明。 -->
+<!-- [PROTOCOL]: Update this header on change, then check AGENTS.md -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'">
+  <title>GLKVM 控制台</title>
+  <link rel="stylesheet" href="manager.css">
+  <script defer src="error.js"></script>
+</head>
+<body class="error-page">
+  <article aria-labelledby="error-title">
+    <h1 id="error-title">无法打开控制台</h1>
+    <p id="error-detail">请确认设备地址和网络状态。</p>
+    <p>使用窗口上方的「会话」菜单重试、返回设备列表，或在系统浏览器打开入口。</p>
+  </article>
+</body>
+</html>
